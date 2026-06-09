@@ -5,6 +5,8 @@ with AI tools.
 
 GitHub: https://github.com/nullamix/CodeSanitize
 
+GitHub Pages: https://nullamix.github.io/CodeSanitize/
+
 ## Features
 
 - Detects API keys, tokens, JWTs and private keys
@@ -33,6 +35,16 @@ Run tests:
 ```bash
 npm test
 ```
+
+## GitHub Pages deployment
+
+Pushes to the `master` branch are tested and deployed automatically by
+`.github/workflows/deploy-pages.yml`.
+
+In the GitHub repository, open **Settings → Pages** and set **Source** to
+**GitHub Actions** once. The deployed site is available at:
+
+https://nullamix.github.io/CodeSanitize/
 
 ## Run with Docker Compose
 
