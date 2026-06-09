@@ -75,6 +75,29 @@ button {
   gap: 12px;
 }
 
+.github-link {
+  min-height: 34px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  color: #bbbdb3;
+  font: 10px var(--mono);
+  text-decoration: none;
+  transition: 160ms ease;
+}
+
+.github-link svg {
+  width: 17px;
+  fill: currentColor;
+}
+
+.github-link:hover {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
 .language-switch {
   padding: 3px;
   border: 1px solid var(--line);
@@ -881,6 +904,14 @@ html[dir="ltr"] .primary-button svg {
 
   .topbar-actions {
     gap: 7px;
+  }
+
+  .github-link {
+    padding: 0 8px;
+  }
+
+  .github-link span {
+    display: none;
   }
 
   .brand small {

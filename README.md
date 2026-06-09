@@ -3,6 +3,8 @@
 CodeSanitize is an offline, bilingual privacy sanitizer for safely sharing code
 with AI tools.
 
+GitHub: https://github.com/nullamix/CodeSanitize
+
 ## Features
 
 - Detects API keys, tokens, JWTs and private keys
