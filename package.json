@@ -1,0 +1,11 @@
+{
+  "name": "code-sanitize",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CodeSanitize: an offline privacy sanitizer for sharing code with AI tools",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test"
+  }
+}

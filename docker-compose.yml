@@ -1,0 +1,14 @@
+name: code-sanitize
+
+services:
+  code-sanitize:
+    image: code-sanitize:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: code-sanitize
+    ports:
+      - "${CODE_SANITIZE_PORT:-4173}:80"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true

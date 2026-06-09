@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CodeSanitize is an offline privacy sanitizer for sharing code safely with AI tools"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>CodeSanitize | Code privacy before AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CodeSanitize">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" role="img">
+            <path d="M21 3 36 9v10c0 9.4-5.8 16.2-15 20C11.8 35.2 6 28.4 6 19V9l15-6Z" />
+            <path d="m17 15-6 6 6 6M25 15l6 6-6 6" />
+          </svg>
+        </span>
+        <span>
+          <strong>CodeSanitize</strong>
+          <small>Privacy before prompt</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <div class="language-switch" aria-label="Language">
+          <button class="language-button active" data-language="en" type="button">EN</button>
+          <button class="language-button" data-language="fa" type="button">FA</button>
+        </div>
+        <div class="local-badge">
+          <span class="pulse"></span>
+          <span data-i18n="localProcessing">100% local processing</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span>01</span> <span data-i18n="eyebrow">Privacy for the AI era</span></div>
+        <p data-i18n="heroDescription">
+          Replace sensitive data and proprietary terms with reversible placeholders before sharing code with AI tools.
+        </p>
+        <div class="trust-row">
+          <span data-i18n="noUpload">No upload</span>
+          <span data-i18n="noServer">No backend</span>
+          <span data-i18n="reversible">Reversible</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-head">
+          <div>
+            <span class="section-number">02 / SANITIZER</span>
+            <h2 id="workspace-title" data-i18n="sanitizeCode">Sanitize code</h2>
+          </div>
+          <div class="mode-switch" role="tablist" aria-label="Tool mode">
+            <button class="mode-button active" data-mode="sanitize" role="tab">
+              <span data-i18n="sanitize">Sanitize</span>
+            </button>
+            <button class="mode-button" data-mode="restore" role="tab">
+              <span data-i18n="restore">Restore</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sanitize-view">
+          <div class="editor-grid">
+            <article class="editor-card">
+              <div class="editor-toolbar">
+                <div>
+                  <span class="status-dot raw"></span>
+                  <strong data-i18n="originalCode">Original code</strong>
+                </div>
+                <div class="toolbar-actions">
+                  <label class="text-button" for="file-input" data-i18n="openFile">Open file</label>
+                  <input id="file-input" type="file" hidden />
+                  <button id="clear-input" class="text-button" type="button" data-i18n="clear">Clear</button>
+                </div>
+              </div>
+              <div class="code-wrap">
+                <span class="line-count" id="input-lines">01</span>
+                <textarea
+                  id="code-input"
+                  spellcheck="false"
+                  autocomplete="off"
+                  aria-label="Original code"
+                  placeholder="// Paste code or configuration here..."
+                  data-i18n-placeholder="codePlaceholder"
+                ></textarea>
+                <div id="drop-overlay" data-i18n="dropFile">Drop the file here</div>
+              </div>
+            </article>
+
+            <article class="editor-card output-card">
+              <div class="editor-toolbar">
+                <div>
+                  <span class="status-dot safe"></span>
+                  <strong data-i18n="safeVersion">Safe version</strong>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="copy-output" class="text-button" type="button" data-i18n="copy">Copy</button>
+                  <button id="download-output" class="text-button" type="button" data-i18n="download">Download</button>
+                </div>
+              </div>
+              <div class="code-wrap">
+                <span class="line-count" id="output-lines">01</span>
+                <textarea
+                  id="code-output"
+                  spellcheck="false"
+                  readonly
+                  aria-label="Sanitized code"
+                  placeholder="The sanitized version will appear here."
+                  data-i18n-placeholder="outputPlaceholder"
+                ></textarea>
+              </div>
+            </article>
+          </div>
+
+          <div class="controls-grid">
+            <aside class="options-panel">
+              <div class="panel-title">
+                <span data-i18n="protectionRules">Protection rules</span>
+                <button id="toggle-all" class="mini-button" type="button" data-i18n="selectAll">Select all</button>
+              </div>
+              <div class="option-list">
+                <label class="option">
+                  <input type="checkbox" data-option="secrets" checked />
+                  <span class="check"></span>
+                  <span><b data-i18n="secretsTitle">Keys and secrets</b><small>Token, API key, JWT, private key</small></span>
+                </label>
+                <label class="option">
+                  <input type="checkbox" data-option="networks" checked />
+                  <span class="check"></span>
+                  <span><b data-i18n="networkTitle">Internal network</b><small data-i18n="networkHelp">Private IP, MAC and hostname</small></span>
+                </label>
+                <label class="option">
+                  <input type="checkbox" data-option="urls" />
+                  <span class="check"></span>
+                  <span><b data-i18n="addressTitle">Addresses and domains</b><small data-i18n="addressHelp">URL, domain and connection string</small></span>
+                </label>
+                <label class="option">
+                  <input type="checkbox" data-option="personal" checked />
+                  <span class="check"></span>
+                  <span><b data-i18n="personalTitle">Personal information</b><small data-i18n="personalHelp">Email and user paths</small></span>
+                </label>
+                <label class="option">
+                  <input type="checkbox" data-option="comments" checked />
+                  <span class="check"></span>
+                  <span><b data-i18n="commentsTitle">Comment content</b><small data-i18n="commentsHelp">Hide internal notes while preserving syntax</small></span>
+                </label>
+                <label class="option">
+                  <input type="checkbox" data-option="identifiers" />
+                  <span class="check"></span>
+                  <span><b data-i18n="identifiersTitle">Identifier names</b><small data-i18n="identifiersHelp">Variables, functions and classes</small></span>
+                </label>
+                <label class="option">
+                  <input type="checkbox" data-option="strings" />
+                  <span class="check"></span>
+                  <span><b data-i18n="stringsTitle">All string values</b><small data-i18n="stringsHelp">Strict mode; may reduce useful context</small></span>
+                </label>
+              </div>
+            </aside>
+
+            <div class="action-panel">
+              <button id="sanitize-button" class="primary-button" type="button" disabled>
+                <span data-i18n="sanitizeCodeButton">Sanitize code</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+              <p id="privacy-note" data-i18n="privacyNote">
+                No code leaves your browser. Replacement mappings remain in this session only.
+              </p>
+              <div id="result-summary" class="result-summary" hidden>
+                <div><strong id="finding-count">0</strong><span data-i18n="protectedItems">protected items</span></div>
+                <div><strong id="category-count">0</strong><span data-i18n="dataTypes">sensitive data types</span></div>
+                <button id="export-map" type="button" data-i18n="exportMapping">Export secure mapping</button>
+              </div>
+            </div>
+          </div>
+
+          <section class="blacklist-panel" aria-labelledby="blacklist-title">
+            <div class="blacklist-copy">
+              <span class="section-number">CUSTOM BLACKLIST</span>
+              <h3 id="blacklist-title" data-i18n="blacklistTitle">Custom value mappings</h3>
+              <p data-i18n="blacklistDescription">
+                Sources come from blacklist.json. Replacement edits and new session mappings stay in this browser.
+              </p>
+            </div>
+            <div class="blacklist-editor">
+              <div class="mapping-table">
+                <div class="mapping-header">
+                  <span data-i18n="originalValue">Source</span>
+                  <span data-i18n="replacementValue">Replacement</span>
+                  <span></span>
+                </div>
+                <div id="blacklist-list" class="mapping-list">
+                  <p class="mapping-empty" data-i18n="loadingBlacklist">Loading blacklist.json...</p>
+                </div>
+              </div>
+              <div class="blacklist-actions">
+                <button id="add-blacklist-row" class="secondary-button" type="button" data-i18n="addMapping">Add session mapping</button>
+                <button id="reload-blacklist" class="secondary-button" type="button" data-i18n="reloadBlacklist">Reload blacklist.json</button>
+                <span id="blacklist-count">0 mappings</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="restore-view" hidden>
+          <div class="restore-intro">
+            <span class="section-number">RESTORE LOCALLY</span>
+            <h3 data-i18n="restoreTitle">Restore the AI response to original values</h3>
+            <p data-i18n="restoreDescription">Load the mapping file and paste the text received from the AI.</p>
+          </div>
+          <div class="restore-map-row">
+            <label class="map-drop" for="map-input">
+              <input id="map-input" type="file" accept=".json,application/json" hidden />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" />
+              </svg>
+              <span id="map-label" data-i18n="loadMapping">Load mapping JSON</span>
+            </label>
+            <span class="or-label" data-i18n="orSessionMap">or use the mapping from this session</span>
+            <button id="use-session-map" class="secondary-button" type="button">
+              <span data-i18n="useSessionMap">Use current mapping</span>
+            </button>
+          </div>
+          <div class="editor-grid restore-editors">
+            <article class="editor-card">
+              <div class="editor-toolbar"><strong data-i18n="sanitizedText">Sanitized text</strong></div>
+              <div class="code-wrap">
+                <textarea id="restore-input" spellcheck="false" aria-label="متن ناشناس‌شده"></textarea>
+              </div>
+            </article>
+            <article class="editor-card output-card">
+              <div class="editor-toolbar">
+                <strong data-i18n="restoredText">Restored text</strong>
+                <button id="copy-restored" class="text-button" type="button" data-i18n="copy">Copy</button>
+              </div>
+              <div class="code-wrap">
+                <textarea id="restore-output" spellcheck="false" readonly aria-label="متن بازگردانی‌شده"></textarea>
+              </div>
+            </article>
+          </div>
+          <button id="restore-button" class="primary-button restore-button" type="button">
+            <span data-i18n="restoreValues">Restore values</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="guidance">
+        <div>
+          <span class="section-number">03 / CHECKLIST</span>
+          <h2 data-i18n="checklistTitle">One human review before sending.</h2>
+        </div>
+        <div class="guidance-list">
+          <p><span>01</span> <span data-i18n="check1">Review the output; no automated tool provides a 100% guarantee.</span></p>
+          <p><span>02</span> <span data-i18n="check2">Share only the smallest necessary section with external services.</span></p>
+          <p><span>03</span> <span data-i18n="check3">Keep mapping files confidential; they contain the original values.</span></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

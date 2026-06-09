@@ -1,0 +1,18 @@
+{
+  "format": "code-sanitize-blacklist",
+  "version": 2,
+  "mappings": [
+    {
+      "source": "Acme Corporation",
+      "replacement": "Company A"
+    },
+    {
+      "source": "internal-project-name",
+      "replacement": "sample-project"
+    },
+    {
+      "source": "gitlab.amir.net",
+      "replacement": "git.example.test"
+    }
+  ]
+}
