@@ -648,17 +648,6 @@ textarea::placeholder {
   border-bottom: 0;
 }
 
-.mapping-source-label {
-  min-width: 0;
-  overflow: hidden;
-  color: #c7cabf;
-  direction: ltr;
-  font: 11px var(--mono);
-  text-align: left;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .mapping-row input {
   min-width: 0;
   width: 100%;

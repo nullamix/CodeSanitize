@@ -131,21 +131,12 @@ function createBlacklistRow(mapping = {}, fromFile = false) {
   row.className = "mapping-row";
   row.dataset.fromFile = String(fromFile);
 
-  let source;
-  if (fromFile) {
-    source = document.createElement("span");
-    source.className = "mapping-source-label";
-    source.textContent = mapping.source;
-    source.title = mapping.source;
-    row.dataset.source = mapping.source;
-  } else {
-    source = document.createElement("input");
-    source.className = "mapping-source";
-    source.type = "text";
-    source.value = mapping.source || "";
-    source.autocomplete = "off";
-    source.spellcheck = false;
-  }
+  const source = document.createElement("input");
+  source.className = "mapping-source";
+  source.type = "text";
+  source.value = mapping.source || "";
+  source.autocomplete = "off";
+  source.spellcheck = false;
 
   const replacement = document.createElement("input");
   replacement.className = "mapping-replacement";
@@ -170,9 +161,7 @@ function createBlacklistRow(mapping = {}, fromFile = false) {
     });
   }
 
-  if (!fromFile) {
-    source.addEventListener("input", () => row.classList.remove("invalid"));
-  }
+  source.addEventListener("input", () => row.classList.remove("invalid"));
   replacement.addEventListener("input", () => row.classList.remove("invalid"));
   row.append(source, replacement, rowAction);
   return row;
@@ -197,9 +186,7 @@ function getActiveBlacklistMappings() {
 
   for (const row of $$("#blacklist-list .mapping-row")) {
     const fromFile = row.dataset.fromFile === "true";
-    const source = fromFile
-      ? row.dataset.source
-      : row.querySelector(".mapping-source").value.trim();
+    const source = row.querySelector(".mapping-source").value.trim();
     const replacement = row.querySelector(".mapping-replacement").value.trim();
 
     if (!fromFile && !source && !replacement) {

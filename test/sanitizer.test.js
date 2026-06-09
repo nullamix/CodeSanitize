@@ -250,7 +250,12 @@ test("restores custom mappings nested inside protected comments", () => {
 });
 
 test("applies mappings loaded from blacklist.json exactly", () => {
-  const source = "Acme Corporation uses internal-project-name at gitlab.amir.net.";
+  const source = blacklistDocument.mappings
+    .map((mapping) => mapping.source)
+    .join(" | ");
+  const expected = blacklistDocument.mappings
+    .map((mapping) => mapping.replacement)
+    .join(" | ");
   const result = sanitizeCode(source, {
     secrets: false,
     networks: false,
@@ -262,9 +267,6 @@ test("applies mappings loaded from blacklist.json exactly", () => {
     blacklist: blacklistDocument.mappings
   });
 
-  assert.equal(
-    result.output,
-    "Company A uses sample-project at git.example.test."
-  );
+  assert.equal(result.output, expected);
   assert.equal(restoreCode(result.output, result.mappings), source);
 });

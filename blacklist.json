@@ -3,16 +3,8 @@
   "version": 2,
   "mappings": [
     {
-      "source": "Acme Corporation",
+      "source": "Sample Corporation",
       "replacement": "Company A"
-    },
-    {
-      "source": "internal-project-name",
-      "replacement": "sample-project"
-    },
-    {
-      "source": "gitlab.amir.net",
-      "replacement": "git.example.test"
     }
   ]
 }

@@ -93,9 +93,8 @@ they remain exactly as entered. Mappings are always active regardless of optiona
 rule settings. Replacement values must be unique and should not already occur in
 the source code, otherwise exact restoration would be ambiguous.
 
-Each JSON `source` is displayed as a read-only label in the UI. Its `replacement`
-is shown in an editable textbox and changes take effect for the current browser
-session without modifying `blacklist.json`.
+Each JSON `source` and `replacement` is displayed in an editable textbox. Changes
+take effect for the current browser session without modifying `blacklist.json`.
 
 **Add session mapping** creates a temporary source/replacement row. Temporary
 rows affect sanitization in the current page but are not written to
